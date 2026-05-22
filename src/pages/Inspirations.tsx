@@ -4,6 +4,8 @@ import { Footer } from "@/components/footer"
 import { ButtonCustom } from "@/components/ui/button-custom"
 import { useState } from "react"
 import { Heart, Share2, Bookmark } from "lucide-react"
+import { toast } from "sonner"
+import { useWardrobe } from "@/hooks/useWardrobe"
 
 // Sample inspirations data
 const INSPIRATIONS = [
@@ -61,8 +63,26 @@ const CATEGORIES = ["All", "Minimalist", "Business", "Casual", "Evening", "Susta
 
 const InspirationCard = ({ inspiration }: { inspiration: typeof INSPIRATIONS[0] }) => {
   const [liked, setLiked] = useState(false)
-  const [saved, setSaved] = useState(false)
-  
+  const { isSaved, toggle } = useWardrobe()
+  const itemId = `inspiration-${inspiration.id}`
+  const saved = isSaved(itemId)
+
+  const handleSave = () => {
+    const nowSaved = toggle({
+      id: itemId,
+      type: "inspiration",
+      image: inspiration.image,
+      title: inspiration.title,
+      description: inspiration.description,
+      tags: inspiration.tags,
+    })
+    toast.success(
+      nowSaved
+        ? `Saved "${inspiration.title}" to your wardrobe`
+        : `Removed "${inspiration.title}" from your wardrobe`,
+    )
+  }
+
   return (
     <div className="glass-card overflow-hidden rounded-xl transition-all hover:shadow-elegant">
       <div className="aspect-[4/5] w-full overflow-hidden relative group">
@@ -101,8 +121,10 @@ const InspirationCard = ({ inspiration }: { inspiration: typeof INSPIRATIONS[0] 
             <button className="text-fashion-text/70 hover:text-fashion-accent transition-colors">
               <Share2 className="h-4 w-4" />
             </button>
-            <button 
-              onClick={() => setSaved(!saved)} 
+            <button
+              onClick={handleSave}
+              aria-label={saved ? `Remove ${inspiration.title} from wardrobe` : `Save ${inspiration.title} to wardrobe`}
+              aria-pressed={saved}
               className={`transition-colors ${saved ? 'text-fashion-accent' : 'text-fashion-text/70 hover:text-fashion-accent'}`}
             >
               <Bookmark className={`h-4 w-4 ${saved ? 'fill-fashion-accent' : ''}`} />

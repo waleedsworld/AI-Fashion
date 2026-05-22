@@ -103,16 +103,16 @@ const Outfits = () => {
           
           {/* Filters */}
           <div className="mb-10">
-            <div className="flex justify-between items-center mb-4">
-              <ButtonCustom 
-                variant="subtle" 
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+              <ButtonCustom
+                variant="subtle"
                 onClick={() => setShowFilters(!showFilters)}
                 className="rounded-full flex items-center gap-2"
               >
                 <Filter className="h-4 w-4" />
                 <span>Filters</span>
               </ButtonCustom>
-              
+
               <div className="flex items-center gap-2">
                 <span className="text-sm text-fashion-text/70">Sort by:</span>
                 <select className="px-3 py-1 rounded-md border border-fashion-dark/20 text-sm focus:outline-none focus:ring-2 focus:ring-fashion-accent/50">
@@ -183,6 +183,7 @@ const Outfits = () => {
             {filteredOutfits.map((outfit, index) => (
               <OutfitCard
                 key={index}
+                id={`outfit-${index}-${outfit.title}`}
                 image={outfit.image}
                 title={outfit.title}
                 description={outfit.description}
