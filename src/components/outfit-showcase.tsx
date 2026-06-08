@@ -63,8 +63,10 @@ export function OutfitShowcase() {
     <section className="py-16 md:py-24">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
+          <div className="mx-auto mb-5 rule-gold"></div>
+          <p className="fashion-subheading mb-3 text-xs text-fashion-accent">The lookbook</p>
           <h2 className="fashion-heading text-3xl sm:text-4xl mb-4">Curated Outfit Inspirations</h2>
-          <p className="fashion-subheading">
+          <p className="text-fashion-text/70">
             Explore style collections tailored to different occasions
           </p>
         </div>

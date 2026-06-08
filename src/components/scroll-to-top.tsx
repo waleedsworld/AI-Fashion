@@ -30,8 +30,10 @@ export function ScrollToTop() {
     <button
       type="button"
       aria-label="Back to top"
+      aria-hidden={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-fashion-accent text-white shadow-lg transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-fashion-accent/50 ${
+      className={`fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-fashion-accent text-white shadow-lg transition-all duration-300 motion-reduce:transition-none hover:scale-110 focus:outline-none focus:ring-2 focus:ring-fashion-accent/50 ${
         isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

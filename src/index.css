@@ -1,5 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import './styles/enhancements.css';
 
 @tailwind base;
 @tailwind components;
@@ -92,8 +93,39 @@
     @apply border-border;
   }
 
+  html {
+    /* Guard against off-canvas decorative blobs / wide children triggering a
+       horizontal scrollbar on small screens. */
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+    max-width: 100%;
+    /* Avoid the grey flash on tap for custom controls on touch devices. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent images/media from ever forcing the layout wider than the viewport. */
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  /* Give interactive controls a comfortable minimum touch target on
+     coarse (touch) pointers without affecting mouse/desktop layouts. */
+  @media (pointer: coarse) {
+    a,
+    button,
+    [role="button"],
+    input[type="checkbox"],
+    input[type="radio"],
+    select {
+      touch-action: manipulation;
+    }
   }
 
   /* Custom scroll bar styling */
@@ -164,4 +196,59 @@
 
 .animate-delayed {
   animation-delay: var(--delay, 0ms);
+}
+
+/* ------------------------------------------------------------------ */
+/* Accessibility & performance additions (a11y-perf)                   */
+/* ------------------------------------------------------------------ */
+
+/* Skip-to-content link: visually hidden until keyboard-focused, then
+   pinned to the top-left so keyboard users can bypass the nav. */
+.skip-to-content {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 150ms ease;
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+  outline: 2px solid #F43F5E;
+  outline-offset: 2px;
+}
+
+/* Programmatic focus target (the <main> region) shouldn't paint an outline. */
+main:focus {
+  outline: none;
+}
+
+/* Consistent, visible keyboard focus for interactive elements that only
+   rely on hover today (links and the bespoke icon buttons). */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Respect the user's motion preferences globally. Decorative transitions
+   and long-running animations are neutralized without breaking layout. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

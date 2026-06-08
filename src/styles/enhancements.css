@@ -1,0 +1,237 @@
+/* ============================================================
+   StylistAI — UI polish layer (additive)
+   Editorial luxury: warm taupe canvas, gold accents,
+   atmospheric depth, and refined micro-interactions.
+   ============================================================ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Refined text selection in brand gold */
+  ::selection {
+    background-color: hsl(41 65% 52% / 0.28);
+    color: #2D2A25;
+  }
+
+  /* Gentler default focus ring in brand accent */
+  :focus-visible {
+    outline: 2px solid #9B8D7A;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Elevated scrollbar */
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(155, 141, 122, 0.5), rgba(212, 175, 55, 0.35));
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  /* --- Gradient / accent typography --- */
+  .text-gradient-gold {
+    background: linear-gradient(100deg, #B79452 0%, #D4AF37 45%, #9B8D7A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Hand-drawn style underline sweep used under emphasized words */
+  .accent-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .accent-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.12em;
+    height: 0.34em;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.35), rgba(155, 141, 122, 0.25));
+    border-radius: 9999px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: underline-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.35s;
+    z-index: -1;
+  }
+
+  /* --- Premium surfaces --- */
+  .card-premium {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(248, 247, 245, 0.6));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(45, 42, 37, 0.04),
+                0 12px 30px -18px rgba(45, 42, 37, 0.18);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease;
+    will-change: transform;
+  }
+  .card-premium:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 1px 2px rgba(45, 42, 37, 0.05),
+                0 26px 50px -24px rgba(45, 42, 37, 0.32);
+  }
+  .dark .card-premium {
+    background: linear-gradient(180deg, rgba(48, 44, 40, 0.75), rgba(38, 35, 31, 0.55));
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Diagonal light sweep on hover (used on feature/outfit cards) */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.55),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .shine:hover::before {
+    left: 130%;
+  }
+
+  /* Accent glow for primary CTAs */
+  .btn-glow {
+    position: relative;
+    box-shadow: 0 8px 24px -10px rgba(155, 141, 122, 0.7);
+    transition: box-shadow 0.35s ease, transform 0.2s ease;
+  }
+  .btn-glow:hover {
+    box-shadow: 0 14px 34px -8px rgba(212, 175, 55, 0.55);
+    transform: translateY(-1px);
+  }
+  .btn-glow:active {
+    transform: translateY(0);
+  }
+
+  /* Atmospheric aurora field for hero / CTA backgrounds */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .aurora span {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.5;
+    animation: aurora-drift 18s ease-in-out infinite;
+  }
+  .aurora span:nth-child(1) {
+    width: 26rem; height: 26rem;
+    top: -6rem; right: -4rem;
+    background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.28), transparent 70%);
+  }
+  .aurora span:nth-child(2) {
+    width: 30rem; height: 30rem;
+    bottom: -8rem; left: -6rem;
+    background: radial-gradient(circle at 60% 40%, rgba(155, 141, 122, 0.28), transparent 70%);
+    animation-delay: -6s;
+  }
+  .aurora span:nth-child(3) {
+    width: 18rem; height: 18rem;
+    top: 30%; left: 40%;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.14), transparent 70%);
+    animation-delay: -11s;
+  }
+
+  /* Thin gold divider */
+  .rule-gold {
+    height: 1px;
+    width: 4rem;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+  }
+
+  /* Chip / pill polish */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(155, 141, 122, 0.28);
+    background: rgba(248, 247, 245, 0.7);
+    padding: 0.15rem 0.65rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: rgba(45, 42, 37, 0.8);
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  }
+  .chip:hover {
+    border-color: rgba(212, 175, 55, 0.55);
+    color: #2D2A25;
+  }
+}
+
+/* --- Scroll reveal (progressive enhancement; visible by default) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Keyframes --- */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(3%, 4%, 0) scale(1.08); }
+  66%      { transform: translate3d(-3%, -2%, 0) scale(0.96); }
+}
+
+@keyframes underline-grow {
+  to { transform: scaleX(1); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.animate-float-soft { animation: float-soft 5s ease-in-out infinite; }
+
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+  50%      { box-shadow: 0 0 0 6px rgba(212, 175, 55, 0); }
+}
+.animate-badge-pulse { animation: badge-pulse 2.6s ease-in-out infinite; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .aurora span,
+  .animate-float-soft,
+  .animate-badge-pulse,
+  .accent-underline::after {
+    animation: none !important;
+  }
+  .accent-underline::after { transform: scaleX(1); }
+}
