@@ -134,7 +134,7 @@ const StyleProfile = () => {
                   </div>
                   <div>
                     <label className="block mb-2 text-sm font-medium">Fit Preference</label>
-                    <div className="flex gap-4">
+                    <div className="flex flex-wrap gap-x-6 gap-y-3">
                       {['Loose', 'Regular', 'Fitted', 'Mix of fits'].map(fit => (
                         <div key={fit} className="flex items-center">
                           <input type="radio" name="fit" id={fit} className="mr-2" />

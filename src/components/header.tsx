@@ -2,14 +2,16 @@
 import { useState, useEffect } from "react"
 import { ButtonCustom } from "./ui/button-custom"
 import { Link, useNavigate, useLocation } from "react-router-dom"
-import { Menu, X } from "lucide-react"
-import { useIsMobile } from "@/hooks/use-mobile"
+import { Menu, X, Heart } from "lucide-react"
+import { useWardrobe } from "@/hooks/useWardrobe"
 
 const NAV_ITEMS = [
   { name: "Home", href: "/" },
   { name: "Style Profile", href: "/profile" },
   { name: "Outfits", href: "/outfits" },
   { name: "Inspirations", href: "/inspirations" },
+  { name: "Wardrobe", href: "/wardrobe" },
+  { name: "Color Studio", href: "/color-studio" },
   { name: "Pricing", href: "/style-advice#pricing" },
 ]
 
@@ -18,16 +20,45 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
-  const isMobile = useIsMobile()
+  const { count: wardrobeCount } = useWardrobe()
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10)
     }
-    
+
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  // Close the mobile menu whenever the route changes (covers back/forward nav too).
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [location.pathname, location.hash])
+
+  // While the mobile menu is open: lock body scroll, close on Escape, and
+  // auto-close if the viewport grows to desktop width (e.g. tablet rotation).
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+
+    const { overflow } = document.body.style
+    document.body.style.overflow = "hidden"
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false)
+    }
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setIsMobileMenuOpen(false)
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    window.addEventListener("resize", handleResize)
+    return () => {
+      document.body.style.overflow = overflow
+      window.removeEventListener("keydown", handleKeyDown)
+      window.removeEventListener("resize", handleResize)
+    }
+  }, [isMobileMenuOpen])
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
@@ -69,7 +100,8 @@ export function Header() {
                     <a
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.href)}
-                      className="text-sm font-medium text-fashion-text/80 transition hover:text-fashion-text"
+                      aria-current={location.pathname === item.href.split('#')[0] ? "page" : undefined}
+                      className="text-sm font-medium text-fashion-text/80 transition hover:text-fashion-text aria-[current=page]:text-fashion-accent"
                     >
                       {item.name}
                     </a>
@@ -79,9 +111,21 @@ export function Header() {
             </nav>
 
             <div className="flex items-center gap-4">
+              <Link
+                to="/wardrobe"
+                aria-label={`My Wardrobe${wardrobeCount ? ` (${wardrobeCount} saved)` : ""}`}
+                className="relative rounded-full p-2 text-fashion-text/80 transition hover:bg-fashion-light hover:text-fashion-text"
+              >
+                <Heart className="h-5 w-5" />
+                {wardrobeCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-fashion-accent px-1 text-[10px] font-semibold leading-none text-white">
+                    {wardrobeCount > 99 ? "99+" : wardrobeCount}
+                  </span>
+                )}
+              </Link>
               <div className="flex gap-4">
-                <ButtonCustom 
-                  variant="accent" 
+                <ButtonCustom
+                  variant="accent"
                   className="rounded-full hidden sm:flex"
                   onClick={(e) => {
                     e.preventDefault();
@@ -95,7 +139,10 @@ export function Header() {
               <div className="block md:hidden">
                 <button
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="rounded p-2 text-fashion-text transition hover:bg-fashion-light"
+                  className="flex h-11 w-11 items-center justify-center rounded text-fashion-text transition hover:bg-fashion-light"
+                  aria-expanded={isMobileMenuOpen}
+                  aria-controls="mobile-menu"
+                  aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 >
                   <span className="sr-only">Toggle menu</span>
                   {isMobileMenuOpen ? (
@@ -112,13 +159,19 @@ export function Header() {
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden">
-          <div className="glass-effect animate-slide-down-fade space-y-1 px-4 py-4">
+        <div className="md:hidden" id="mobile-menu">
+          {/* Tap-outside scrim to dismiss */}
+          <div
+            className="fixed inset-0 top-16 -z-10 bg-fashion-dark/20"
+            aria-hidden="true"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          <div className="glass-effect animate-slide-down-fade space-y-1 border-t border-fashion-dark/10 bg-white/90 px-4 py-4 shadow-sm">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="block rounded-md px-3 py-2 text-base font-medium text-fashion-text hover:bg-fashion-light"
+                className="block rounded-md px-3 py-3 text-base font-medium text-fashion-text hover:bg-fashion-light"
                 onClick={(e) => handleNavClick(e, item.href)}
               >
                 {item.name}
