@@ -16,4 +16,17 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // Split large, rarely-changing dependencies into their own long-term
+    // cacheable vendor chunks instead of one monolithic bundle.
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          "data-vendor": ["@tanstack/react-query", "@supabase/supabase-js"],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 900,
+  },
 }));
