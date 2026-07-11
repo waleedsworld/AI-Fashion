@@ -13,10 +13,18 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
     
+    <!-- Preconnect to Google Fonts to shave a round-trip off font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="StylistAI" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -41,6 +49,39 @@
     
     <!-- Canonical URL -->
     <link rel="canonical" href="https://fashion.waleeds.world/" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "StylistAI",
+        "url": "https://fashion.waleeds.world/",
+        "description": "Get personalized outfit recommendations and style advice powered by AI. Upload your outfit photos and receive instant fashion tips tailored to your preferences.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript. Requires a modern browser.",
+        "image": "https://fashion.waleeds.world/og-image.png",
+        "inLanguage": "en",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "AI-powered style analysis from outfit photos",
+          "Curated outfit inspiration by occasion",
+          "Personal style profile and preferences",
+          "Color coordination guidance"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "StylistAI",
+          "url": "https://fashion.waleeds.world/",
+          "logo": "https://fashion.waleeds.world/apple-touch-icon.png"
+        }
+      }
+    </script>
   </head>
 
   <body>

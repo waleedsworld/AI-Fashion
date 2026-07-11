@@ -1,0 +1,38 @@
+{
+  "name": "StylistAI — AI-Powered Fashion & Style Recommendations",
+  "short_name": "StylistAI",
+  "description": "Get personalized outfit recommendations and style advice powered by AI. Upload your outfit photos and receive instant fashion tips tailored to your preferences.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#F43F5E",
+  "categories": ["lifestyle", "shopping", "photo"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

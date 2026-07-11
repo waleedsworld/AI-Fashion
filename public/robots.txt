@@ -1,0 +1,10 @@
+# robots.txt for StylistAI
+# https://fashion.waleeds.world
+
+User-agent: *
+Allow: /
+
+# Keep transactional / callback routes out of the index
+Disallow: /payment-callback
+
+Sitemap: https://fashion.waleeds.world/sitemap.xml
