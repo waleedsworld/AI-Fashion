@@ -2,28 +2,71 @@
 
 > Your wardrobe called. It wants a glow-up. ✨
 
+<p align="center">
+  <a href="https://github.com/waleedsworld/AI-Fashion/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-F43F5E.svg"></a>
+  <img alt="React 18" src="https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
+  <img alt="Vite 5" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-38BDF8?logo=tailwindcss&logoColor=white">
+  <img alt="Tested with Vitest" src="https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white">
+  <img alt="Node 18+" src="https://img.shields.io/badge/Node-18%2B-339933?logo=nodedotjs&logoColor=white">
+  <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg">
+</p>
+
+<p align="center">
+  <img src="docs/media/demo.gif" alt="StylistAI in action — landing page, outfit gallery, Color Palette Studio and My Wardrobe" width="820" />
+</p>
+
+<p align="center"><em>From "I have nothing to wear" to "look at me go" — in one smooth scroll.</em></p>
+
+---
+
+### Try it in 30 seconds
+
+```bash
+git clone https://github.com/waleedsworld/AI-Fashion.git && cd AI-Fashion && npm install && npm run dev
+```
+
+Then open **http://localhost:8080** — that's it. (Prefer the step-by-step version? See
+[Quick start](#quick-start-for-absolute-beginners) below.)
+
 **StylistAI** is a polished, single-page web app that turns "I have nothing to wear" into
 "look at me go." Upload an outfit photo, tell it a little about your taste, and get
 personalized style advice, curated outfit inspiration, and color guidance — all wrapped in a
 warm, editorial-feeling interface that would not look out of place in a glossy magazine.
 
-<p align="center">
-  <img src="docs/media/home-desktop.png" alt="StylistAI landing page" width="800" />
-</p>
-
 ---
 
-## Table of Contents
+## What's new in this release ✨
 
-- [What you get](#what-you-get)
-- [Screenshots](#screenshots)
-- [Tech stack](#tech-stack)
-- [Quick start (for absolute beginners)](#quick-start-for-absolute-beginners)
-- [Available scripts](#available-scripts)
-- [Project structure](#project-structure)
-- [Configuration](#configuration)
-- [Live demo](#live-demo)
-- [License](#license)
+This cycle was a proper wardrobe overhaul. Four headline features, plus a full
+polish-and-harden pass under the hood:
+
+- 🧺 **My Wardrobe** — tap the ♥ on any outfit or inspiration and it's *saved for keeps*.
+  Your picks persist across reloads (localStorage-backed), the header shows a live saved-count
+  badge, and a dedicated **/wardrobe** page gathers everything in one editorial board with a
+  friendly empty-state to get you started.
+- 🎨 **Color Palette Studio** — pick a colour you love (or hit **Surprise me**, or start from a
+  seasonal mood) and StylistAI builds coordinated wardrobe palettes around it —
+  *complementary, analogous, triadic,* and the neutrals that tie it all together. Tap any
+  swatch to copy its hex. Powered by a from-scratch HSL colour-harmony engine.
+- 💅 **Editorial-luxury redesign** — a refreshed visual system: softer shadows, tactile card
+  hovers with a "view look" affordance, a scroll-progress bar, gradient scrims and a
+  magazine-grade type rhythm throughout.
+- 🧪 **A/B landing hero** — two hero treatments behind a `?variant=b` toggle so we can test
+  which story converts. See [`docs/LANDING_AB_VARIANTS.md`](docs/LANDING_AB_VARIANTS.md).
+
+**Under the hood, also shipped:**
+
+- ♿ **Accessibility & performance** — route-level code-splitting (each page is its own lazy
+  chunk), a skip-to-content link, proper landmarks and `aria-current` nav state, and full
+  `prefers-reduced-motion` support.
+- 📱 **Mobile & tablet hardening** — a real mobile menu with body-scroll lock, Escape-to-close,
+  tap-outside scrim, and auto-close on rotation to desktop width.
+- ✅ **Test suite + CI** — 37 unit/component tests (Vitest + Testing Library), a Playwright
+  e2e smoke suite, and a GitHub Actions workflow that runs it all.
+- 🔎 **Discoverability & packaging** — `robots.txt`, `sitemap.xml`, a PWA `site.webmanifest`,
+  JSON-LD structured data, and app icons.
 
 ---
 
@@ -32,9 +75,10 @@ warm, editorial-feeling interface that would not look out of place in a glossy m
 - 🎨 **AI style analysis** — upload an outfit photo and get instant, tailored style advice.
 - 👗 **Curated outfit inspiration** — a filterable showcase of looks by occasion
   (Casual, Formal, Business, Athletic, Evening).
+- 🧺 **My Wardrobe** — save any outfit or inspiration; it persists across visits.
+- 🌈 **Color Palette Studio** — generate coordinated palettes from any base colour.
 - 🧭 **Style profile** — capture your preferences, body type, and goals so recommendations
   actually feel like *you*.
-- 🌈 **Color coordination** — palette guidance that flatters your skin tone.
 - 💳 **Subscription flow** — Supabase-backed plans and a payment callback, wired end-to-end.
 - ⬆️ **Back-to-top & scroll-restore** — smooth navigation that always lands you at the top of
   a new page, with a tidy floating "back to top" button once you've scrolled.
@@ -43,13 +87,31 @@ warm, editorial-feeling interface that would not look out of place in a glossy m
 
 ## Screenshots
 
-| Outfit showcase | Style advice |
+| Home — light | Home — dark |
 | --- | --- |
-| ![Outfits page](docs/media/outfits-desktop.png) | ![Style advice page](docs/media/style-advice-desktop.png) |
+| ![StylistAI home, light theme](docs/media/screenshot-home-light.png) | ![StylistAI home, dark theme](docs/media/screenshot-home-dark.png) |
+
+| Color Palette Studio (new) | Outfit showcase |
+| --- | --- |
+| ![Color Palette Studio](docs/media/screenshot-color-studio.png) | ![Outfits page](docs/media/screenshot-outfits.png) |
 
 <p align="center">
-  <img src="docs/media/home-mobile.png" alt="StylistAI on mobile" width="280" />
+  <img src="docs/media/screenshot-mobile-home.png" alt="StylistAI home on mobile" width="260" />
+  &nbsp;&nbsp;
+  <img src="docs/media/screenshot-mobile-wardrobe.png" alt="My Wardrobe on mobile" width="260" />
 </p>
+
+## A/B landing hero
+
+The landing page ships with two hero treatments so we can measure which framing converts:
+
+| Variant | How to view | Focus |
+| --- | --- | --- |
+| **A** (default) | `http://localhost:8080/` | "Elevate Your Style with AI" — aspirational |
+| **B** | `http://localhost:8080/?variant=b` | An alternate value-first hook |
+
+The choice sticks for the session. Full notes in
+[`docs/LANDING_AB_VARIANTS.md`](docs/LANDING_AB_VARIANTS.md).
 
 ## Tech stack
 
@@ -58,7 +120,8 @@ warm, editorial-feeling interface that would not look out of place in a glossy m
 - **Styling:** Tailwind CSS + a hand-tuned warm design system, Radix UI primitives (shadcn/ui)
 - **Data & auth:** Supabase (`@supabase/supabase-js`)
 - **Server state:** TanStack Query
-- **Routing:** React Router v6
+- **Routing:** React Router v6 (lazy-loaded routes)
+- **Testing:** Vitest + Testing Library, Playwright (e2e)
 - **Icons:** lucide-react
 
 ## Quick start (for absolute beginners)
@@ -124,6 +187,9 @@ locally so you can sanity-check it before deploying anywhere.
 | `npm run build:dev` | Build using development mode settings |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint across the project |
+| `npm run test` | Run the Vitest unit/component suite |
+| `npm run test:watch` | Run Vitest in watch mode |
+| `npm run test:e2e` | Run the Playwright end-to-end smoke tests |
 
 ## Project structure
 
@@ -131,12 +197,14 @@ locally so you can sanity-check it before deploying anywhere.
 src/
 ├── components/      # Reusable UI + section components (hero, features, showcase, footer…)
 │   └── ui/          # shadcn/ui primitives (buttons, dialogs, cards, toasts…)
-├── pages/           # Route-level pages (Index, Outfits, StyleAdvice, Profile, Accounts…)
-├── hooks/           # Custom React hooks (use-mobile, use-toast, useSubscription)
+├── pages/           # Route-level pages (Index, Outfits, ColorStudio, Wardrobe, StyleAdvice…)
+├── hooks/           # Custom hooks (useWardrobe, use-variant, use-mobile, useSubscription…)
 ├── services/        # Payment & subscription business logic
 ├── integrations/    # Supabase client + generated types
-└── lib/             # Small utilities
+├── lib/             # Small utilities (incl. the colour-harmony engine)
+└── test/            # Test setup
 
+e2e/                 # Playwright specs
 supabase/
 └── functions/       # Edge function(s), e.g. the payment handler
 ```
