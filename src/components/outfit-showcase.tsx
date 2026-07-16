@@ -1,5 +1,6 @@
 
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { OutfitCard } from "./ui/card-outfit"
 import { ButtonCustom } from "./ui/button-custom"
 
@@ -51,6 +52,7 @@ const OUTFITS = [
 ]
 
 export function OutfitShowcase() {
+  const navigate = useNavigate()
   const [selectedCategory, setSelectedCategory] = useState("All")
   
   const filteredOutfits = selectedCategory === "All" 
@@ -97,7 +99,11 @@ export function OutfitShowcase() {
         </div>
         
         <div className="mt-16 text-center">
-          <ButtonCustom variant="outline" className="rounded-full">
+          <ButtonCustom
+            variant="outline"
+            className="rounded-full"
+            onClick={() => navigate("/outfits")}
+          >
             View All Outfit Recommendations
           </ButtonCustom>
         </div>

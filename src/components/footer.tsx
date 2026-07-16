@@ -16,10 +16,10 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">Features</h3>
             <ul className="mt-4 space-y-3">
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Style Profile</Link></li>
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Outfit Recommendations</Link></li>
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Color Analysis</Link></li>
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Wardrobe Organization</Link></li>
+              <li><Link to="/profile" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Style Profile</Link></li>
+              <li><Link to="/outfits" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Outfit Recommendations</Link></li>
+              <li><Link to="/style-advice" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Color Analysis</Link></li>
+              <li><Link to="/inspirations" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Wardrobe Organization</Link></li>
             </ul>
           </div>
           
@@ -36,10 +36,10 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider">Connect</h3>
             <ul className="mt-4 space-y-3">
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Instagram</Link></li>
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Pinterest</Link></li>
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Twitter</Link></li>
-              <li><Link to="#" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Newsletter</Link></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Instagram</a></li>
+              <li><a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Pinterest</a></li>
+              <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Twitter</a></li>
+              <li><Link to="/style-advice" className="text-sm text-fashion-text/70 hover:text-fashion-accent">Newsletter</Link></li>
             </ul>
           </div>
         </div>
