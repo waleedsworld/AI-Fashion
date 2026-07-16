@@ -10,12 +10,14 @@ import PaymentCallback from "./pages/PaymentCallback";
 import Accounts from "./pages/Accounts";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
+import { ScrollToTop } from "./components/scroll-to-top";
 import { Toaster } from "./components/ui/toaster";
 import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen w-full">
         <Header />
         <main className="flex-grow w-full">
